@@ -1,26 +1,28 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 open Finset
 namespace CubePacking
 variable {d : ℕ}
-abbrev Word (d : ℕ) := Fin d → Bool
+public abbrev Word (d : ℕ) := Fin d → Bool
 
-def agree (c b : Word d) : ℕ := ∑ i, if c i = b i then 1 else 0
+@[expose] public def agree (c b : Word d) : ℕ := ∑ i, if c i = b i then 1 else 0
 
-lemma agree_symm (c b : Word d) : agree c b = agree b c := by
+public lemma agree_symm (c b : Word d) : agree c b = agree b c := by
   simp only [agree, eq_comm]
 
-def Sparse (C : Finset (Word d)) : Prop :=
+@[expose] public def Sparse (C : Finset (Word d)) : Prop :=
   ∀ c ∈ C, ∀ b ∈ C, c ≠ b → 4 * agree c b ≤ 3 * d
 
-lemma maximalCode (hd : 0 < d) :
+public lemma maximalCode (hd : 0 < d) :
     ∃ C : Finset (Word d), Sparse C ∧ ∀ b, ∃ c ∈ C, 3 * d < 4 * agree c b := by
   classical
   let S := (univ : Finset (Finset (Word d))).filter Sparse
@@ -43,7 +45,7 @@ lemma maximalCode (hd : 0 < d) :
   rw [card_insert_of_notMem hb] at this
   omega
 
-lemma weight_sum (c : Word d) : ∑ b : Word d, (3 : ℝ) ^ agree c b = 4 ^ d := by
+public lemma weight_sum (c : Word d) : ∑ b : Word d, (3 : ℝ) ^ agree c b = 4 ^ d := by
   let f (i : Fin d) (x : Bool) : ℝ := 3 ^ (if c i = x then 1 else 0 : ℕ)
   have one (i : Fin d) : ∑ x, f i x = 4 := by
     rw [Fintype.sum_bool]; unfold f; cases c i <;> norm_num
@@ -54,7 +56,7 @@ lemma weight_sum (c : Word d) : ∑ b : Word d, (3 : ℝ) ^ agree c b = 4 ^ d :=
   intro b _
   simp only [agree, f, Finset.prod_pow_eq_pow_sum]
 
-theorem code (hd : 0 < d) :
+public theorem code (hd : 0 < d) :
     ∃ C : Finset (Word d), Sparse C ∧ (27 : ℝ)^d < (C.card : ℝ)^4 * 16^d := by
   obtain ⟨C, hs, hc⟩ := maximalCode hd
   let m := 3*d / 4 + 1

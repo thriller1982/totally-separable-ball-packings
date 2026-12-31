@@ -11,9 +11,11 @@ challenge, geometry, solution = map(read, ["Challenge", "Geometry", "Solution"])
 def statement(text):
     return text.split("theorem counterexamples", 1)[1].split(":= by", 1)[0].strip()
 
+for name in ["Audit", "Challenge", "Code", "Geometry", "Solution"]:
+    assert read(name).startswith("module\n"), name
 assert statement(challenge) == statement(solution)
-model = challenge[challenge.index("abbrev Space"):challenge.index("/-- The finite cube")].strip()
-assert geometry[geometry.index("abbrev Space"):geometry.index("def center")].strip() == model
+model = challenge[challenge.index("public abbrev Space"):challenge.index("/-- The finite cube")].strip()
+assert geometry[geometry.index("public abbrev Space"):geometry.index("@[expose] public def center")].strip() == model
 assert challenge.count("sorry") == 1
 for name in ["Code", "Geometry", "Solution"]:
     assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|Challenge)\b", read(name)), name

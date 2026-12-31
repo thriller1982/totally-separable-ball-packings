@@ -1,11 +1,13 @@
-import Geometry
+module
+
+public import Geometry
 
 open MeasureTheory Metric
 open scoped RealInnerProductSpace
 noncomputable section
 namespace CubePacking
 
-lemma ratio (d N : ℕ) (h : (27:ℝ)^d < (N:ℝ)^4 * 16^d) :
+public lemma ratio (d N : ℕ) (h : (27:ℝ)^d < (N:ℝ)^4 * 16^d) :
     (256/243 : ℝ)^((d:ℝ)/4) < 2^d * (N:ℝ) / (9/4)^d := by
   apply lt_of_pow_lt_pow_left₀ 4 (by positivity)
   have e : ((256/243 : ℝ)^((d:ℝ)/4))^4 = (256/243 : ℝ)^d := by
@@ -24,7 +26,7 @@ lemma ratio (d N : ℕ) (h : (27:ℝ)^d < (N:ℝ)^4 * 16^d) :
 
 /-- The finite cube bound and the successive-cut bound fail in every
 dimension at least 1024, with an explicit exponential margin. -/
-theorem counterexamples (d : ℕ) (hd : 1024 ≤ d) :
+public theorem counterexamples (d : ℕ) (hd : 1024 ≤ d) :
     ∃ N : ℕ, 1 < N ∧ ∃ x : Fin N → Space d,
       (∀ i, closedBall (x i) 1 ⊆ cube d) ∧
       (∀ i j, i ≠ j → Disjoint (closedBall (x i) 1) (closedBall (x j) 1)) ∧
