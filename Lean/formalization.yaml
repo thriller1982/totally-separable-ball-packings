@@ -1,0 +1,63 @@
+version: "v0.4"
+project:
+  name: "Counterexamples to Bezdek's cube bound for totally separable ball packings"
+  description: >-
+    In every dimension at least 1024, a cube of side 9/4 admits a totally
+    separable packing of closed unit balls with an exponential violation
+    of the finite cube bound. The balls can be isolated by successive cuts.
+  authors: ["Qingyong Liu"]
+  license: "CC-BY-4.0"
+  responsible_maintainers: ["Qingyong Liu"]
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52C17", "94B65"]
+sources:
+  - title: "Counterexamples to Bezdek's cube bound for totally separable ball packings"
+    authors: ["Qingyong Liu"]
+    id: "10.5281/zenodo.25834315"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.25834315"
+    relationship: "formalizes"
+    note: "Version 1.0.0, theorem and successive cuts paragraph."
+    license: "CC-BY-4.0"
+related_formalizations: []
+status:
+  scope: >-
+    The finite unit-ball theorem in every dimension d >= 1024, including
+    the quantitative ratio and successive cuts at radius one. The independent
+    Challenge template is excluded from the proof count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.37.0 with pinned Mathlib and Lean proof tactics."
+      cost:
+        wall_time: "Not tracked."
+        spend_usd: "Not tracked."
+        hardware: "Local Windows x86-64."
+      prompting_notes: "Formalize the preprint for Palomar verification."
+  spend_usd: "Not tracked."
+  notes: "Agent-authored Lean proofs. The source preprint separately discloses AI assistance."
+fidelity:
+  divergences: >-
+    Agreement counts replace Hamming distances. Normals are rescaled by a
+    positive factor. Cuts are indexed by the balls in the remaining cell.
+    The radius-one construction suffices to refute the universal bound.
+    No claim about infinite packing density or a minimal dimension is made.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Local Lean build and axiom audit. No registry or peer review claimed."
+alignment:
+  namespace: "CubePacking"
+  statements:
+    - source: "Theorem and Successive cuts"
+      lean: "CubePacking.counterexamples"
+      module: "Solution"
+      status: "proved"
+      note: "Includes exact Lebesgue volume, quantitative violation and isolation of each ball."
+acknowledgements: "Lean, Mathlib and the Palomar tooling."

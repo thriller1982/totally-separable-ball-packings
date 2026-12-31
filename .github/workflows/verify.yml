@@ -1,0 +1,34 @@
+name: Lean verification
+on:
+  push:
+    paths: ['Lean/**', 'verification/**', '.github/workflows/verify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 verification/check.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: Lean
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "true"
+          build-args: "Challenge Solution"
+      - name: Audit proof modules
+        working-directory: Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in Code Geometry Solution; do
+            lake env lean -DwarningAsError=true "$file.lean"
+          done
+          lake env lean Audit.lean | tee "$RUNNER_TEMP/axioms.txt"
+          python3 ../verification/check.py "$RUNNER_TEMP/axioms.txt"
