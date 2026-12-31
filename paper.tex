@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{153F59}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Qingyong Liu},pdftitle={Counterexamples to Bezdek's cube bound for totally separable ball packings}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\vol}{\operatorname{vol}}
+\setlength{\parskip}{4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Counterexamples to Bezdek's cube bound\\[4pt]
+for totally separable ball packings\par}
+\medskip
+{\large Qingyong Liu}\quad
+\href{https://orcid.org/0009-0005-9968-512X}{\small ORCID 0009-0005-9968-512X}\\[4pt]
+{\small 31 December 2026 \quad$\cdot$\quad Preprint v1.0.0}
+\end{center}
+\begin{abstract}
+For every $d\ge1024$, we construct a totally separable packing of $N$
+unit balls in a cube $Q$ of side $9/4$ with
+$2^dN/\vol_d(Q)>(256/243)^{d/4}$. A binary code supplies the centres
+and the normals of the separating hyperplanes. The construction disproves
+the finite cube bound in Bezdek's Conjecture~1 and answers Problem~7
+of Bezdek and L\'angi on successive cuts in the negative.
+\end{abstract}
+
+\section{The finite cube problem}
+A packing of closed Euclidean balls is \emph{totally separable} if any
+two balls lie in opposite closed half-spaces of some hyperplane missing
+the interior of every ball in the packing. Bezdek \cite[Conjecture~1]{B}
+proposed that a cube $Q\subset\mathbb R^d$ containing such a packing of
+$N$ unit balls must satisfy $\vol_d(Q)\ge 2^dN$ for $d\ge4$.
+Bezdek and L\'angi \cite[Problem~7]{BL} asked for the same volume bound
+when $N-1$ successive cuts divide the cube into $N$ convex cells, each
+containing a unit ball. Each cut divides just one current cell. Eriksson
+\cite{E} reports a proof of the successive-cut bound for $d\le23$ in version~3.
+
+\begin{theorem}
+For every integer $d\ge1024$, the cube $Q=[-9/8,9/8]^d$ contains $N$
+pairwise disjoint closed unit balls such that
+\[
+   \frac{2^dN}{\vol_d(Q)}>\left(\frac{256}{243}\right)^{d/4}>1 .
+\]
+For each ball there is a hyperplane separating it from all the other
+balls and meeting no ball interior.
+\end{theorem}
+
+\begin{proof}
+\emph{Choosing the centres.}
+Let $h$ denote Hamming distance and choose an inclusion-maximal subset
+$C$ of $\{-1,1\}^d$ with minimum distance at least $d/4$.
+One may scan the sign vectors lexicographically, accepting each vector
+at distance at least $d/4$ from every earlier accepted one.
+Write $N=|C|$. Maximality gives the covering argument of Gilbert \cite{G}:
+every sign vector lies at distance strictly less than $d/4$ from a
+member of $C$. Thus, summing over integer $j$,
+\[
+  2^d\le N\sum_{0\le j<d/4}\binom dj
+  <N\,3^{d/4}\sum_{j=0}^d\binom dj3^{-j}
+  =N\,3^{d/4}(4/3)^d .
+\]
+The strict inequality follows by weighting each term of the truncated
+sum by $3^{d/4-j}>1$. Rearranging gives $N>(27/16)^{d/4}$.
+
+\newpage
+\emph{Containment and separation.}
+For $c\in C$ put $x_c=c/8$ and let $B_c$ be the closed unit ball about
+$x_c$. Every coordinate of a point of $B_c$ has absolute value at most
+$1+1/8=9/8$. Distinct centres are at distance
+$\sqrt{h(b,c)}/4\ge\sqrt d/8\ge4$, so the balls are disjoint.
+
+Fix $c\in C$. With $u_c=c/\sqrt d$ and $s=\sqrt d/8$ we have
+\[
+  \langle u_c,x_b\rangle=s-\frac{h(b,c)}{4\sqrt d}
+  \begin{cases}
+    =s & (b=c),\\
+    \le s-2 & (b\ne c),
+  \end{cases}
+\]
+since $d/(16\sqrt d)\ge2$. Projection onto the unit vector $u_c$
+changes by at most one from a centre to any point of its ball, and
+by strictly less than one in the interior. Consequently
+\[
+ H_c=\{z:\langle u_c,z\rangle=s-1\}
+\]
+separates $B_c$ from the rest. Its positive closed half-space contains
+$B_c$ and its negative closed half-space contains every other ball.
+All interiors lie strictly on their respective sides.
+
+\emph{Volume comparison.}
+Since $\vol_d(Q)=(9/4)^d$,
+\[
+ \frac{2^dN}{\vol_d(Q)}
+ =N(8/9)^d
+ >\left(\frac{27}{16}\left(\frac89\right)^4\right)^{d/4}
+ =\left(\frac{256}{243}\right)^{d/4}.
+\]
+\end{proof}
+
+\paragraph{The case $d=1024$.}
+The minimum required Hamming distance is $256$. Each chosen centre
+projects to $4$ along its own normal, and every other centre projects
+to at most $2$. The cut at $3$ therefore works even at equality.
+The volume ratio exceeds $(256/243)^{256}$.
+
+\paragraph{Successive cuts.}
+Order the balls arbitrarily. At step $i$ cut the remaining cell by
+$H_{c_i}$, retain the closed piece containing all later balls and set
+aside the piece containing $B_{c_i}$. Both pieces are convex and
+full-dimensional because each contains a unit ball. After $N-1$ cuts
+there are $N$ cells with disjoint interiors. This answers
+\cite[Problem~7]{BL} for radius one, and scaling gives any positive
+radius. The construction makes no assertion about the optimal density
+of infinite totally separable packings. Repeating the cube would
+require separators that also avoid ball interiors in other copies.
+
+\small
+\noindent\textbf{Disclosure.} AI assistance was used in finding the
+construction, checking the argument and preparing this note.
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{B} K. Bezdek, On contact numbers of locally separable unit sphere
+packings, \emph{Mathematika} \textbf{67} (2021), 714--729.
+\href{https://arxiv.org/abs/2010.05091}{arXiv:2010.05091}.
+\bibitem{BL} K. Bezdek and Z. L\'angi, On separability in discrete geometry
+(2024). \href{https://arxiv.org/abs/2407.20169}{arXiv:2407.20169}.
+\bibitem{E} L. Eriksson, Successive cuts and the density of separable ball
+packings, \href{https://airr.science/papers/ARR-2026-0HMTE7KB1C8YQ8H0/ARR-2026-0HMTE7KB1C8YQ8H0-v3.pdf}{AIRR working paper ARR-2026-0HMTE7KB1C8YQ8H0}, v3 (2026).
+\bibitem{G} E. N. Gilbert, A comparison of signalling alphabets,
+\emph{Bell System Technical Journal} \textbf{31} (1952), 504--522.
+\href{https://doi.org/10.1002/j.1538-7305.1952.tb01393.x}{doi:10.1002/j.1538-7305.1952.tb01393.x}.
+\end{thebibliography}
+\end{document}
